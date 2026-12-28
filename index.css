@@ -110,3 +110,5 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:30px}
 ::view-transition-group(*){animation-duration:.26s}
 nav sup{position:absolute;margin-left:22px;background:#B45309;color:#fff;border-radius:9px;padding:0 5px;font-size:10px;line-height:16px}
 .coin{animation:coin .9s cubic-bezier(.5,0,.9,.6) both}@keyframes coin{0%{opacity:0;transform:translateY(-16px)}20%{opacity:1}85%{opacity:1;transform:translateY(112px)}100%{opacity:0;transform:translateY(124px)}}
+
+a.tile,a.chal{display:block;color:inherit;text-decoration:none}a.tile{display:flex}a.gold{display:block;text-align:center;text-decoration:none}a.back{text-decoration:none}
