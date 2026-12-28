@@ -11,7 +11,7 @@ export default function ChallengeList({ title, onlyMine = false }) {
       {error && <p role="alert">{error}</p>}
       {!loading && !error && !list.length && <p className="c">Nothing here yet.</p>}
       {list.map((c) => (
-        <Link key={c.id} to={`/challenges/${c.id}`} className="lux chal" style={{ display: 'block' }}>
+        <Link key={c.id} to={onlyMine ? `/checkin/${c.id}` : `/challenges/${c.id}`} className="lux chal" style={{ display: 'block' }}>
           <span className="eyebrow">{c.enrolled ? 'Joined' : c.category} · {c.days} days</span>
           <h2>{c.title}</h2>
           <p className="m">{c.daily_task}</p>
