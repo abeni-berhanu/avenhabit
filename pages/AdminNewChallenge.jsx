@@ -10,13 +10,16 @@ export default function AdminNewChallenge() {
 
   function submit(e) {
     e.preventDefault();
-    createChallenge(Object.fromEntries(new FormData(e.target))).then(() => navigate('/')).catch((err) => setError(err.message));
+    const { minutes, ...values } = Object.fromEntries(new FormData(e.target));
+    const steps = [{ type: 'photo' }, ...(minutes ? [{ type: 'timer', minutes: Number(minutes) }] : [])];
+    createChallenge({ ...values, steps }).then(() => navigate('/')).catch((err) => setError(err.message));
   }
 
   return (
     <form onSubmit={submit}>
       <h1>New challenge</h1>
       {fields.map(([name, label, type = 'text']) => <label key={name}>{label}<input name={name} type={type} required /></label>)}
+      <label>Timer minutes (optional)<input name="minutes" type="number" min="1" /></label>
       <label>Rules<textarea name="rules" rows={4} /></label>
       <p role="alert">{error}</p>
       <button className="b">Publish</button>
