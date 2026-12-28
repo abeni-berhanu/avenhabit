@@ -13,3 +13,4 @@ export async function listChallenges() {
 }
 export const joinChallenge = async (id) => unwrap(await supabase.rpc('join_challenge', { p_challenge: id }));
 export const createChallenge = async (values) => unwrap(await supabase.from('challenges').insert(values));
+export const getResult = async (id) => unwrap(await supabase.rpc('challenge_result', { p_challenge: id }));
