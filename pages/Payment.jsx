@@ -18,14 +18,14 @@ export default function Payment() {
 
   const pay = () => {
     setBusy(true);
-    joinChallenge(c.id).then(() => setReceipt({ pool: c.pool + share })).catch((e) => { setError(e.message); setBusy(false); });
+    joinChallenge(c.id, method).then((reference) => setReceipt({ pool: c.pool + share, reference })).catch((e) => { setError(e.message); setBusy(false); });
   };
 
   if (receipt) return (
     <div style={{ textAlign: 'center' }}>
       <PoolAnimation title={c.title} pool={receipt.pool} added={share} />
       <span className="tag green">You’re in</span>
-      <p className="m">Test payment with {method}. No money was charged.</p>
+      <p className="m">Test payment with {method}. No money was charged.<br />Reference {receipt.reference}</p>
       <Link className="b" style={{ display: 'block' }} to={`/checkin/${c.id}`}>Go to check-in</Link>
       <Link className="b s" style={{ display: 'block' }} to="/">Back to home</Link>
     </div>

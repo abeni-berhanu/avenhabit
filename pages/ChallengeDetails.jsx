@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useChallenges } from '../hooks/useChallenges';
-import { format, stepIcon, stepName } from '../lib/format';
+import { coverStyle, format, stepIcon, stepName } from '../lib/format';
 
 export default function ChallengeDetails() {
   const { id } = useParams();
@@ -23,7 +23,7 @@ export default function ChallengeDetails() {
   return (
     <>
       <Link className="back" to="/explore">‹ Back</Link>
-      <div className="lux" style={{ marginTop: 12 }}>
+      <div className="lux" style={{ marginTop: 12, ...coverStyle(c) }}>
         <div className="r"><span className="eyebrow">{c.category} · {c.days} days</span>{c.enrolled && <span className="tag green">Joined</span>}</div>
         <h2>{c.title}</h2>
         <p className="m">{c.daily_task} every day. Starts {c.start_date}.</p>

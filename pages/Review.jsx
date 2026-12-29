@@ -21,7 +21,8 @@ export default function Review() {
       {rows?.map((row) => (
         <div className="c" key={row.id}>
           <p><b>{row.name}</b><br />{row.title}, day {row.day}</p>
-          <img src={row.url} alt="Evidence" />
+          <p className="m">Code to look for: {row.proof.code}</p>
+          {row.items.map((item, i) => <div key={i}><p><b>{item.step.label || item.step.type}</b></p>{item.url ? <img src={item.url} alt="Evidence" /> : <p className="m">{item.value}</p>}</div>)}
           <button className="b" onClick={() => review(row.id, 'approved')}>Approve</button>
           <button className="b s" onClick={() => review(row.id, 'rejected')}>Reject</button>
         </div>

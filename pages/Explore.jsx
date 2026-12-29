@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useChallenges } from '../hooks/useChallenges';
-import { format } from '../lib/format';
+import { coverStyle, format } from '../lib/format';
 
 export default function Explore() {
   const { challenges, loading, error } = useChallenges();
@@ -15,7 +15,7 @@ export default function Explore() {
       <p role="alert">{error}</p>
       <div className="tabs">{categories.map((k) => <button key={k} className={k === filter ? 'on' : ''} onClick={() => setFilter(k)}>{k}</button>)}</div>
       {list.map((c) => (
-        <Link key={c.id} to={`/challenges/${c.id}`} className="lux chal">
+        <Link key={c.id} to={`/challenges/${c.id}`} className="lux chal" style={coverStyle(c)}>
           <div className="r"><span className="eyebrow">{c.category} · {c.days} days</span>{c.enrolled && <span className="tag green">Joined</span>}</div>
           <h2>{c.title}</h2>
           <p className="m">{c.daily_task}</p>
