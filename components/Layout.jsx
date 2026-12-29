@@ -1,9 +1,14 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { signOut } from '../services/auth';
+import { mediaUrl } from '../lib/format';
+import Drawer from './Drawer';
+import Logo from './Logo';
 
 const icons = {
+  Payments: 'M4 6h15v3h2v11H4z',
+  People: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21a8 8 0 0116 0',
+  Finance: 'M4 6h15v3h2v11H4zm12 8h2',
   Home: 'M3 11 12 4l9 7v9h-6v-6H9v6H3z',
   Progress: 'M5 20v-8m7 8V4m7 16v-5',
   Admin: 'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z',
@@ -17,17 +22,20 @@ export default function Layout() {
   const { profile } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const tabs = [['/', 'Home'], ['/explore', 'Explore'], ['/mine', 'Check in'], ['/progress', 'Progress']];
-  if (profile?.role === 'admin') tabs.push(['/admin', 'Admin']);
+  const admin = profile?.role === 'admin' && /^\/(admin|review|people|finance)/.test(pathname);
+  const tabs = admin
+    ? [['/admin', 'Admin'], ['/review', 'Review'], ['/admin/new', 'Create'], ['/people', 'People'], ['/finance', 'Finance']]
+    : [['/', 'Home'], ['/explore', 'Explore'], ['/mine', 'Check in'], ['/progress', 'Progress'], ['/payments', 'Payments']];
+  ;
   const focused = pathname.startsWith('/challenges/') || pathname.startsWith('/pay/');
   return (
-    <>
+    <div className={open ? 'pushed' : ''}>
+      <div className="shell">
       <main key={pathname}>
         {!focused && <header className="top">
-          <b>AVEN <span style={{ color: '#108981' }}>HABITS</span></b>
-          <button className="av" aria-label="Account menu" aria-expanded={open} onClick={() => setOpen(!open)}>{profile?.full_name?.[0]?.toUpperCase()}</button>
-          {open && <div className="pop" id="pop"><div><b>{profile?.full_name}</b></div><Link to="/mine" onClick={() => setOpen(false)}>My challenges</Link><button onClick={signOut}>Log out</button></div>}
-        </header>}
+          <Logo /><b>AVEN <span style={{ color: '#108981' }}>HABITS</span></b>
+          <button className="av" aria-label="Account menu" aria-expanded={open} onClick={() => { window.scrollTo(0, 0); setOpen(!open); }}>{profile?.avatar ? <img src={mediaUrl(profile.avatar)} alt="" /> : profile?.full_name?.[0]?.toUpperCase()}</button>
+          </header>}
         <Outlet />
       </main>
       <nav style={{ display: focused ? 'none' : undefined }}>
@@ -37,6 +45,9 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
-    </>
+      </div>
+      {open && <div className="scrim" onClick={() => setOpen(false)} />}
+      <Drawer profile={profile} onClose={() => setOpen(false)} />
+    </div>
   );
 }
