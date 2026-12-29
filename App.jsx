@@ -8,6 +8,12 @@ import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import Payment from './pages/Payment';
+import Info from './pages/Info';
+import Payments from './pages/Payments';
+import Profile from './pages/Profile';
+import People from './pages/People';
+import Finance from './pages/Finance';
+import Result from './pages/Result';
 import Onboarding from './pages/Onboarding';
 import Progress from './pages/Progress';
 import CheckIn from './pages/CheckIn';
@@ -29,6 +35,12 @@ function AppRoutes() {
         <Route path="mine" element={<MyChallenges />} />
         <Route path="challenges/:id" element={<ChallengeDetails />} />
         <Route path="pay/:id" element={<Payment />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="payments" element={<Payments />} />
+        <Route path="info/:page" element={<Info />} />
+        {profile?.role === 'admin' && <Route path="people" element={<People />} />}
+        <Route path="result/:id" element={<Result />} />
+        {profile?.role === 'admin' && <Route path="finance" element={<Finance />} />}
         <Route path="checkin/:id" element={<CheckIn />} />
         {profile?.role === 'admin' && <Route path="admin" element={<Dashboard />} />}
         {profile?.role === 'admin' && <Route path="admin/new" element={<AdminNewChallenge />} />}
